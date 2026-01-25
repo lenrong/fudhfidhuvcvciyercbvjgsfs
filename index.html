@@ -528,62 +528,6 @@
             border-color: #3498db;
         }
         
-        .auto-refresh {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
-            padding: 15px 25px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            border: 1px solid #bbdefb;
-        }
-        
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 60px;
-            height: 30px;
-        }
-        
-        .switch input {
-            opacity: 0;
-            width: 0;
-            height: 0;
-        }
-        
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background-color: #ccc;
-            transition: .4s;
-            border-radius: 34px;
-        }
-        
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 22px;
-            width: 22px;
-            left: 4px;
-            bottom: 4px;
-            background-color: white;
-            transition: .4s;
-            border-radius: 50%;
-        }
-        
-        input:checked + .slider {
-            background-color: #2196F3;
-        }
-        
-        input:checked + .slider:before {
-            transform: translateX(30px);
-        }
-        
         .tabs {
             display: flex;
             gap: 10px;
@@ -928,7 +872,7 @@
             overflow-y: auto;
         }
         
-        /* Style untuk tab harian yang diperbaiki */
+        /* Style untuk tab harian */
         .daily-navigation {
             display: flex;
             align-items: center;
@@ -1135,47 +1079,282 @@
             color: white;
         }
         
-        .daily-summary-card {
+        /* Style untuk tab bulanan yang DIUBAH */
+        .monthly-navigation {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        
+        .monthly-date-display {
+            flex: 1;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .monthly-nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: #3498db;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .monthly-nav-btn:hover {
+            background: #2980b9;
+            transform: scale(1.1);
+        }
+        
+        .monthly-today-btn {
+            background: #2ecc71;
+        }
+        
+        .monthly-today-btn:hover {
+            background: #27ae60;
+        }
+        
+        .monthly-empty-state {
+            text-align: center;
+            padding: 50px 20px;
             background: white;
             border-radius: 16px;
-            padding: 20px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin: 20px 0;
+        }
+        
+        .monthly-empty-state i {
+            font-size: 4rem;
+            color: #ddd;
             margin-bottom: 20px;
         }
         
-        .daily-summary-title {
+        .monthly-empty-state h3 {
             color: #7f8c8d;
-            font-size: 1rem;
             margin-bottom: 10px;
+        }
+        
+        .monthly-empty-state p {
+            color: #aaa;
+        }
+        
+        .monthly-calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .monthly-calendar-month {
+            background: white;
+            border-radius: 10px;
+            padding: 20px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid;
+        }
+        
+        .monthly-calendar-month:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .monthly-calendar-month.selected {
+            background: #3498db;
+            color: white;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .monthly-calendar-month.has-data {
+            border: 2px solid #2ecc71;
+        }
+        
+        .monthly-calendar-month-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .monthly-calendar-year {
+            font-size: 1rem;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+        }
+        
+        .monthly-calendar-month.selected .monthly-calendar-year {
+            color: rgba(255,255,255,0.8);
+        }
+        
+        .monthly-calendar-amount {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+        
+        .monthly-calendar-income {
+            color: #27ae60;
+        }
+        
+        .monthly-calendar-expense {
+            color: #e74c3c;
+        }
+        
+        .monthly-calendar-month.selected .monthly-calendar-income,
+        .monthly-calendar-month.selected .monthly-calendar-expense {
+            color: white;
+        }
+        
+        /* Style untuk kategori bulanan - DIUBAH (semua item langsung tampil) */
+        .monthly-category-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+            overflow: hidden;
+            border-left: 5px solid;
+        }
+        
+        .monthly-category-card.income {
+            border-left-color: #27ae60;
+        }
+        
+        .monthly-category-card.expense {
+            border-left-color: #e74c3c;
+        }
+        
+        .monthly-category-header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: default; /* Tidak bisa diklik */
+            transition: background 0.3s;
+        }
+        
+        .monthly-category-header:hover {
+            background: #f8f9fa;
+        }
+        
+        .monthly-category-header.income:hover {
+            background: rgba(39, 174, 96, 0.05);
+        }
+        
+        .monthly-category-header.expense:hover {
+            background: rgba(231, 76, 60, 0.05);
+        }
+        
+        .monthly-category-title {
+            font-size: 1.3rem;
+            font-weight: 600;
             display: flex;
             align-items: center;
             gap: 10px;
         }
         
-        .daily-summary-value {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 5px;
-        }
-        
-        .daily-summary-value.positive {
+        .monthly-category-title.income {
             color: #27ae60;
         }
         
-        .daily-summary-value.negative {
+        .monthly-category-title.expense {
             color: #e74c3c;
         }
         
-        .daily-summary-value.neutral {
-            color: #3498db;
+        .monthly-category-total {
+            font-size: 1.5rem;
+            font-weight: 700;
         }
         
-        .daily-chart-container {
-            background: white;
-            border-radius: 16px;
-            padding: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            margin-bottom: 20px;
+        .monthly-category-total.income {
+            color: #27ae60;
+        }
+        
+        .monthly-category-total.expense {
+            color: #e74c3c;
+        }
+        
+        .monthly-category-body {
+            padding: 0 20px 20px 20px;
+            display: block; /* SELALU TAMPIL, tidak ada toggle */
+        }
+        
+        .monthly-item-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .monthly-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: all 0.3s;
+            border-left: 4px solid;
+        }
+        
+        .monthly-item-row:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .monthly-item-row.income {
+            border-left-color: #27ae60;
+        }
+        
+        .monthly-item-row.expense {
+            border-left-color: #e74c3c;
+        }
+        
+        .monthly-item-name {
+            font-weight: 500;
+            flex: 1;
+        }
+        
+        .monthly-item-amount {
+            font-weight: 600;
+            margin-left: 15px;
+        }
+        
+        .monthly-item-amount.income {
+            color: #27ae60;
+        }
+        
+        .monthly-item-amount.expense {
+            color: #e74c3c;
+        }
+        
+        .monthly-item-count {
+            background: #3498db;
+            color: white;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            margin-left: 10px;
+        }
+        
+        .monthly-item-details {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+            display: flex;
+            gap: 15px;
         }
     </style>
 </head>
@@ -1196,15 +1375,6 @@
                 <span id="lastUpdate">Memuat data...</span>
             </div>
         </header>
-        
-        <div class="auto-refresh">
-            <i class="fas fa-redo-alt"></i>
-            <span>Auto-refresh setiap 30 detik</span>
-            <label class="switch">
-                <input type="checkbox" id="autoRefreshToggle" checked>
-                <span class="slider"></span>
-            </label>
-        </div>
         
         <div class="tabs">
             <button class="tab active" onclick="showTab('overview')">Ringkasan</button>
@@ -1355,7 +1525,7 @@
             </div>
         </div>
         
-        <!-- Harian Tab - DIPERBAIKI -->
+        <!-- Harian Tab -->
         <div id="dailyTab" class="tab-content hidden">
             <div class="daily-navigation">
                 <button class="daily-nav-btn" onclick="navigateDailyDate(-1)">
@@ -1540,37 +1710,91 @@
             </div>
         </div>
         
-        <!-- Bulanan Tab -->
+        <!-- Bulanan Tab - DIUBAH -->
         <div id="monthlyTab" class="tab-content hidden">
-            <div class="card">
+            <div class="monthly-navigation">
+                <button class="monthly-nav-btn" onclick="navigateMonthlyDate(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                
+                <div class="monthly-date-display" id="currentMonthlyDateDisplay">
+                    Memuat bulan...
+                </div>
+                
+                <button class="monthly-nav-btn" onclick="navigateMonthlyDate(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <button class="monthly-nav-btn monthly-today-btn" onclick="goToCurrentMonth()">
+                    <i class="fas fa-calendar-alt"></i>
+                </button>
+            </div>
+            
+            <div class="stats-container">
+                <div class="stat-card income">
+                    <div class="stat-icon icon-income">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="monthlyViewIncome">Rp 0</h3>
+                        <p>Pendapatan Bulanan</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card expense">
+                    <div class="stat-icon icon-expense">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="monthlyViewExpense">Rp 0</h3>
+                        <p>Pengeluaran Bulanan</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card balance">
+                    <div class="stat-icon icon-balance">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="monthlyViewBalance">Rp 0</h3>
+                        <p>Saldo Bulanan</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card wallet">
+                    <div class="stat-icon icon-wallet">
+                        <i class="fas fa-list"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="monthlyTransactionCount">0</h3>
+                        <p>Jumlah Transaksi</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="monthlyCategoriesContainer">
+                <!-- Kategori pendapatan dan pengeluaran akan dimuat di sini -->
+            </div>
+            
+            <div id="monthlyNoData" class="monthly-empty-state" style="display: none;">
+                <i class="fas fa-calendar-times"></i>
+                <h3>Tidak ada transaksi pada bulan ini</h3>
+                <p>Silakan pilih bulan lain atau tambahkan transaksi baru di Google Sheets</p>
+            </div>
+            
+            <div class="card" style="margin-top: 30px;">
                 <div class="card-header">
                     <h2 class="card-title">
-                        <i class="fas fa-calendar-alt"></i> Rekapan Bulanan
+                        <i class="fas fa-calendar-alt"></i> Kalender Transaksi Bulanan
                     </h2>
                     <div class="export-options">
-                        <button class="btn btn-secondary" onclick="exportMonthlyReport()">
-                            <i class="fas fa-download"></i> Export Rekap Bulanan
+                        <button class="btn btn-secondary" onclick="showAllMonths()">
+                            <i class="fas fa-eye"></i> Tampilkan Semua
                         </button>
                     </div>
                 </div>
-                <div class="table-container">
-                    <table id="monthlyTable">
-                        <thead>
-                            <tr>
-                                <th>Bulan</th>
-                                <th>Pendapatan</th>
-                                <th>Pengeluaran</th>
-                                <th>Saldo</th>
-                                <th>Rasio</th>
-                                <th>Item Terbesar (Pendapatan)</th>
-                                <th>Item Terbesar (Pengeluaran)</th>
-                                <th>Trend</th>
-                            </tr>
-                        </thead>
-                        <tbody id="monthlyTableBody">
-                            <!-- Monthly data will be filled by JavaScript -->
-                        </tbody>
-                    </table>
+                <div class="monthly-calendar-grid" id="monthlyCalendar">
+                    <!-- Kalender bulanan akan diisi di sini -->
                 </div>
             </div>
         </div>
@@ -1727,12 +1951,16 @@
         let dailyTransactionsByDate = {};
         let currentPage = 1;
         const itemsPerPage = 15;
-        let autoRefreshInterval;
         let chartInstances = {};
         
         // Variabel untuk tab harian
         let currentDailyDate = new Date();
         let allDatesWithData = [];
+        
+        // Variabel untuk tab bulanan
+        let currentMonthlyDate = new Date();
+        let allMonthsWithData = [];
+        let monthlyTransactionsByMonth = {};
         
         // Format angka ke Rupiah
         function formatRupiah(amount) {
@@ -1875,6 +2103,31 @@
             return months[date.getMonth()];
         }
         
+        // Format bulan untuk tampilan (Month YYYY)
+        function formatDisplayMonth(date) {
+            const options = { 
+                month: 'long', 
+                year: 'numeric'
+            };
+            return date.toLocaleDateString('id-ID', options);
+        }
+        
+        // Format bulan untuk kunci (YYYY-MM)
+        function formatMonthKey(date) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            return `${year}-${month}`;
+        }
+        
+        // Format bulan pendek untuk kalender (MMM YYYY)
+        function formatShortMonthYear(date) {
+            const options = { 
+                month: 'short', 
+                year: 'numeric'
+            };
+            return date.toLocaleDateString('id-ID', options);
+        }
+        
         // Navigasi tanggal harian
         function navigateDailyDate(days) {
             currentDailyDate.setDate(currentDailyDate.getDate() + days);
@@ -1990,39 +2243,7 @@
                 noDataDiv.style.display = 'block';
                 
                 // Tampilkan chart kosong
-                const ctx = document.getElementById('dailyTransactionChart');
-                if (ctx) {
-                    // Destroy existing chart
-                    if (chartInstances.dailyTransactionChart) {
-                        chartInstances.dailyTransactionChart.destroy();
-                    }
-                    
-                    // Buat chart kosong
-                    chartInstances.dailyTransactionChart = new Chart(ctx, {
-                        type: 'doughnut',
-                        data: {
-                            labels: ['Tidak ada transaksi'],
-                            datasets: [{
-                                data: [1],
-                                backgroundColor: ['#f8f9fa'],
-                                borderWidth: 0
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            plugins: {
-                                title: {
-                                    display: true,
-                                    text: 'Tidak ada transaksi pada tanggal ini',
-                                    font: { size: 16 }
-                                },
-                                legend: { display: false },
-                                tooltip: { enabled: false }
-                            }
-                        }
-                    });
-                }
+                updateDailyChart(dailyData);
             }
             
             // Update kalender
@@ -2039,7 +2260,34 @@
                 chartInstances.dailyTransactionChart.destroy();
             }
             
-            if (dailyData.transactions.length === 0) return;
+            if (dailyData.transactions.length === 0) {
+                // Buat chart kosong
+                chartInstances.dailyTransactionChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Tidak ada transaksi'],
+                        datasets: [{
+                            data: [1],
+                            backgroundColor: ['#f8f9fa'],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Tidak ada transaksi pada tanggal ini',
+                                font: { size: 16 }
+                            },
+                            legend: { display: false },
+                            tooltip: { enabled: false }
+                        }
+                    }
+                });
+                return;
+            }
             
             // Group by category (jenis)
             const categories = {};
@@ -2102,7 +2350,7 @@
             });
         }
         
-        // Update kalender transaksi
+        // Update kalender transaksi harian
         function updateDailyCalendar() {
             const calendarDiv = document.getElementById('dailyCalendar');
             if (!calendarDiv) return;
@@ -2215,6 +2463,477 @@
             if (!document.getElementById('dailyTab').classList.contains('hidden')) {
                 updateDailyView();
             }
+        }
+        
+        // ============== FUNGSI UNTUK TAB BULANAN ==============
+        
+        // Navigasi bulan
+        function navigateMonthlyDate(months) {
+            currentMonthlyDate.setMonth(currentMonthlyDate.getMonth() + months);
+            updateMonthlyView();
+        }
+        
+        // Ke bulan ini
+        function goToCurrentMonth() {
+            currentMonthlyDate = new Date();
+            currentMonthlyDate.setDate(1); // Set ke tanggal 1
+            updateMonthlyView();
+        }
+        
+        // Tampilkan semua bulan
+        function showAllMonths() {
+            const calendarDiv = document.getElementById('monthlyCalendar');
+            if (!calendarDiv) return;
+            
+            // Urutkan bulan dari yang terbaru
+            const sortedMonths = [...allMonthsWithData].sort((a, b) => b.date - a.date);
+            
+            let calendarHTML = '';
+            sortedMonths.forEach(monthObj => {
+                const date = monthObj.date;
+                const monthKey = formatMonthKey(date);
+                const data = monthlyTransactionsByMonth[monthKey] || { income: 0, expense: 0, transactions: [] };
+                const isSelected = formatMonthKey(date) === formatMonthKey(currentMonthlyDate);
+                
+                calendarHTML += `
+                    <div class="monthly-calendar-month ${isSelected ? 'selected' : ''} has-data" 
+                         onclick="selectCalendarMonth('${monthKey}')">
+                        <div class="monthly-calendar-month-name">${formatShortMonthYear(date)}</div>
+                        <div class="monthly-calendar-income">${formatRupiah(data.income)}</div>
+                        <div class="monthly-calendar-expense">${formatRupiah(data.expense)}</div>
+                        <div style="font-size: 0.9rem; margin-top: 8px;">${data.transactions.length} transaksi</div>
+                    </div>
+                `;
+            });
+            
+            calendarDiv.innerHTML = calendarHTML;
+        }
+        
+        // Pilih bulan dari kalender
+        function selectCalendarMonth(monthKey) {
+            const [year, month] = monthKey.split('-');
+            currentMonthlyDate = new Date(year, month - 1, 1);
+            updateMonthlyView();
+        }
+        
+        // Update tampilan bulanan
+        function updateMonthlyView() {
+            const monthKey = formatMonthKey(currentMonthlyDate);
+            const monthlyData = monthlyTransactionsByMonth[monthKey] || { income: 0, expense: 0, transactions: [] };
+            
+            // Update tampilan bulan
+            document.getElementById('currentMonthlyDateDisplay').textContent = formatDisplayMonth(currentMonthlyDate);
+            
+            // Update statistik
+            document.getElementById('monthlyViewIncome').textContent = formatRupiah(monthlyData.income);
+            document.getElementById('monthlyViewExpense').textContent = formatRupiah(monthlyData.expense);
+            document.getElementById('monthlyViewBalance').textContent = formatRupiah(monthlyData.income - monthlyData.expense);
+            document.getElementById('monthlyTransactionCount').textContent = monthlyData.transactions.length;
+            
+            // Update kategori
+            updateMonthlyCategories(monthlyData);
+            
+            // Update kalender
+            updateMonthlyCalendar();
+        }
+        
+        // Update kategori bulanan (pendapatan dan pengeluaran)
+        function updateMonthlyCategories(monthlyData) {
+            const container = document.getElementById('monthlyCategoriesContainer');
+            const noDataDiv = document.getElementById('monthlyNoData');
+            
+            if (monthlyData.transactions.length > 0) {
+                // Kelompokkan transaksi berdasarkan item
+                const groupedItems = groupItemsByMonth(monthlyData.transactions);
+                
+                let categoriesHTML = '';
+                
+                // Card Pendapatan
+                if (groupedItems.incomeItems.length > 0) {
+                    let incomeItemsHTML = '';
+                    
+                    // Urutkan berdasarkan jumlah terbesar
+                    groupedItems.incomeItems.sort((a, b) => b.total - a.total);
+                    
+                    // Tampilkan SEMUA item, tidak hanya 10
+                    groupedItems.incomeItems.forEach((item, index) => {
+                        // Cari detail transaksi untuk item ini
+                        const itemTransactions = monthlyData.transactions.filter(t => 
+                            t['NAMA ITEM'] === item.name && (t['NILAI in'] || 0) > 0
+                        );
+                        
+                        // Hitung jumlah transaksi untuk item ini
+                        const transactionCount = itemTransactions.length;
+                        
+                        // Cari tanggal pertama dan terakhir
+                        const dates = itemTransactions.map(t => t['TANGGAL']).filter(d => d);
+                        const firstDate = dates.length > 0 ? dates[dates.length - 1] : '';
+                        const lastDate = dates.length > 0 ? dates[0] : '';
+                        
+                        incomeItemsHTML += `
+                            <div class="monthly-item-row income" onclick="showItemDetails('${item.name}', 'income')">
+                                <div>
+                                    <div class="monthly-item-name">
+                                        <span style="background: #27ae60; color: white; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 0.8rem;">
+                                            ${index + 1}
+                                        </span>
+                                        ${item.name}
+                                        <span class="monthly-item-count">${transactionCount}</span>
+                                    </div>
+                                    <div class="monthly-item-details">
+                                        <span>Total: ${formatRupiah(item.total)}</span>
+                                        ${firstDate ? `<span>${firstDate}${lastDate && lastDate !== firstDate ? ` - ${lastDate}` : ''}</span>` : ''}
+                                    </div>
+                                </div>
+                                <div class="monthly-item-amount income">
+                                    ${formatRupiah(item.total)}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    categoriesHTML += `
+                        <div class="monthly-category-card income" id="monthlyIncomeCard">
+                            <div class="monthly-category-header income">
+                                <div class="monthly-category-title income">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>Pendapatan</span>
+                                </div>
+                                <div class="monthly-category-total income">${formatRupiah(monthlyData.income)}</div>
+                            </div>
+                            <div class="monthly-category-body" id="monthlyIncomeItems">
+                                <div class="monthly-item-list">
+                                    ${incomeItemsHTML}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Card Pengeluaran
+                if (groupedItems.expenseItems.length > 0) {
+                    let expenseItemsHTML = '';
+                    
+                    // Urutkan berdasarkan jumlah terbesar
+                    groupedItems.expenseItems.sort((a, b) => b.total - a.total);
+                    
+                    // Tampilkan SEMUA item, tidak hanya 10
+                    groupedItems.expenseItems.forEach((item, index) => {
+                        // Cari detail transaksi untuk item ini
+                        const itemTransactions = monthlyData.transactions.filter(t => 
+                            t['NAMA ITEM'] === item.name && (t['NILAI out'] || 0) > 0
+                        );
+                        
+                        // Hitung jumlah transaksi untuk item ini
+                        const transactionCount = itemTransactions.length;
+                        
+                        // Cari tanggal pertama dan terakhir
+                        const dates = itemTransactions.map(t => t['TANGGAL']).filter(d => d);
+                        const firstDate = dates.length > 0 ? dates[dates.length - 1] : '';
+                        const lastDate = dates.length > 0 ? dates[0] : '';
+                        
+                        expenseItemsHTML += `
+                            <div class="monthly-item-row expense" onclick="showItemDetails('${item.name}', 'expense')">
+                                <div>
+                                    <div class="monthly-item-name">
+                                        <span style="background: #e74c3c; color: white; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 0.8rem;">
+                                            ${index + 1}
+                                        </span>
+                                        ${item.name}
+                                        <span class="monthly-item-count">${transactionCount}</span>
+                                    </div>
+                                    <div class="monthly-item-details">
+                                        <span>Total: ${formatRupiah(item.total)}</span>
+                                        ${firstDate ? `<span>${firstDate}${lastDate && lastDate !== firstDate ? ` - ${lastDate}` : ''}</span>` : ''}
+                                    </div>
+                                </div>
+                                <div class="monthly-item-amount expense">
+                                    ${formatRupiah(item.total)}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    categoriesHTML += `
+                        <div class="monthly-category-card expense" id="monthlyExpenseCard">
+                            <div class="monthly-category-header expense">
+                                <div class="monthly-category-title expense">
+                                    <i class="fas fa-arrow-down"></i>
+                                    <span>Pengeluaran</span>
+                                </div>
+                                <div class="monthly-category-total expense">${formatRupiah(monthlyData.expense)}</div>
+                            </div>
+                            <div class="monthly-category-body" id="monthlyExpenseItems">
+                                <div class="monthly-item-list">
+                                    ${expenseItemsHTML}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                container.innerHTML = categoriesHTML;
+                container.style.display = 'block';
+                noDataDiv.style.display = 'none';
+            } else {
+                container.innerHTML = '';
+                container.style.display = 'none';
+                noDataDiv.style.display = 'block';
+            }
+        }
+        
+        // Kelompokkan item per bulan
+        function groupItemsByMonth(transactions) {
+            const incomeItems = {};
+            const expenseItems = {};
+            
+            transactions.forEach(transaction => {
+                const itemName = transaction['NAMA ITEM'] || 'Tanpa Nama';
+                const income = transaction['NILAI in'] || 0;
+                const expense = transaction['NILAI out'] || 0;
+                
+                if (income > 0) {
+                    if (!incomeItems[itemName]) {
+                        incomeItems[itemName] = {
+                            total: 0,
+                            transactions: []
+                        };
+                    }
+                    incomeItems[itemName].total += income;
+                    incomeItems[itemName].transactions.push(transaction);
+                }
+                
+                if (expense > 0) {
+                    if (!expenseItems[itemName]) {
+                        expenseItems[itemName] = {
+                            total: 0,
+                            transactions: []
+                        };
+                    }
+                    expenseItems[itemName].total += expense;
+                    expenseItems[itemName].transactions.push(transaction);
+                }
+            });
+            
+            // Konversi ke array
+            const incomeArray = Object.entries(incomeItems).map(([name, data]) => ({
+                name,
+                total: data.total,
+                transactions: data.transactions
+            }));
+            
+            const expenseArray = Object.entries(expenseItems).map(([name, data]) => ({
+                name,
+                total: data.total,
+                transactions: data.transactions
+            }));
+            
+            return {
+                incomeItems: incomeArray,
+                expenseItems: expenseArray
+            };
+        }
+        
+        // Tampilkan detail item
+        function showItemDetails(itemName, type) {
+            const monthKey = formatMonthKey(currentMonthlyDate);
+            const monthlyData = monthlyTransactionsByMonth[monthKey];
+            
+            if (!monthlyData) return;
+            
+            // Cari transaksi untuk item ini
+            const itemTransactions = monthlyData.transactions.filter(transaction => {
+                if (type === 'income') {
+                    return transaction['NAMA ITEM'] === itemName && (transaction['NILAI in'] || 0) > 0;
+                } else {
+                    return transaction['NAMA ITEM'] === itemName && (transaction['NILAI out'] || 0) > 0;
+                }
+            });
+            
+            if (itemTransactions.length === 0) return;
+            
+            // Buat modal untuk menampilkan detail
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            
+            const totalAmount = itemTransactions.reduce((sum, t) => {
+                return sum + (type === 'income' ? t['NILAI in'] : t['NILAI out']);
+            }, 0);
+            
+            let transactionsHTML = '';
+            itemTransactions.forEach((transaction, index) => {
+                const amount = type === 'income' ? transaction['NILAI in'] : transaction['NILAI out'];
+                const date = transaction['TANGGAL'] || '';
+                const wallet = transaction['DOMPET'] || '';
+                const note = transaction['KETERANGAN'] || '';
+                
+                transactionsHTML += `
+                    <div class="daily-transaction-item ${type}" style="margin-bottom: 10px;">
+                        <div class="daily-transaction-info">
+                            <div class="daily-transaction-name">${index + 1}. ${itemName}</div>
+                            <div class="daily-transaction-details">
+                                <span>${date}</span>
+                                <span>${wallet}</span>
+                                <span>${note}</span>
+                            </div>
+                        </div>
+                        <div class="daily-transaction-amount ${type}">
+                            ${formatRupiah(amount)}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <h2 style="margin-bottom: 20px; color: #2c3e50;">
+                        <i class="fas ${type === 'income' ? 'fa-arrow-up text-success' : 'fa-arrow-down text-danger'}"></i>
+                        ${itemName}
+                    </h2>
+                    <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                        <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 5px;">
+                            Total: ${formatRupiah(totalAmount)}
+                        </div>
+                        <div style="color: #7f8c8d;">
+                            ${itemTransactions.length} transaksi pada ${formatDisplayMonth(currentMonthlyDate)}
+                        </div>
+                    </div>
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        ${transactionsHTML}
+                    </div>
+                    <div style="margin-top: 20px; text-align: right;">
+                        <button class="btn btn-secondary" onclick="this.closest('.modal').remove()">
+                            <i class="fas fa-times"></i> Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Tutup modal ketika klik di luar
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+        
+        // Update kalender bulanan
+        function updateMonthlyCalendar() {
+            const calendarDiv = document.getElementById('monthlyCalendar');
+            if (!calendarDiv) return;
+            
+            // Ambil 12 bulan terakhir yang ada data
+            const recentMonths = [...allMonthsWithData]
+                .sort((a, b) => b.date - a.date)
+                .slice(0, 12);
+            
+            let calendarHTML = '';
+            
+            recentMonths.forEach(monthObj => {
+                const date = monthObj.date;
+                const monthKey = formatMonthKey(date);
+                const data = monthlyTransactionsByMonth[monthKey] || { income: 0, expense: 0, transactions: [] };
+                const isSelected = formatMonthKey(date) === formatMonthKey(currentMonthlyDate);
+                
+                calendarHTML += `
+                    <div class="monthly-calendar-month ${isSelected ? 'selected' : ''} has-data" 
+                         onclick="selectCalendarMonth('${monthKey}')">
+                        <div class="monthly-calendar-month-name">${formatShortMonthYear(date)}</div>
+                        <div class="monthly-calendar-income">${formatRupiah(data.income)}</div>
+                        <div class="monthly-calendar-expense">${formatRupiah(data.expense)}</div>
+                        <div style="font-size: 0.9rem; margin-top: 8px;">${data.transactions.length} transaksi</div>
+                    </div>
+                `;
+            });
+            
+            calendarDiv.innerHTML = calendarHTML;
+        }
+        
+        // Proses data bulanan
+        function processMonthlyData(transactions) {
+            monthlyTransactionsByMonth = {};
+            allMonthsWithData = [];
+            
+            transactions.forEach(transaction => {
+                const dateStr = transaction['TANGGAL'];
+                if (!dateStr || dateStr.trim() === '') return;
+                
+                const date = parseDateFromData(dateStr);
+                if (!date) return;
+                
+                const monthKey = formatMonthKey(date);
+                
+                if (!monthlyTransactionsByMonth[monthKey]) {
+                    monthlyTransactionsByMonth[monthKey] = {
+                        income: 0,
+                        expense: 0,
+                        transactions: []
+                    };
+                    
+                    // Simpan tanggal dengan hari pertama bulan
+                    const firstDayOfMonth = new Date(date.getFullYear(), date.getMonth(), 1);
+                    allMonthsWithData.push({ date: firstDayOfMonth, monthKey: monthKey });
+                }
+                
+                const income = transaction['NILAI in'] || 0;
+                const expense = transaction['NILAI out'] || 0;
+                
+                monthlyTransactionsByMonth[monthKey].income += income;
+                monthlyTransactionsByMonth[monthKey].expense += expense;
+                monthlyTransactionsByMonth[monthKey].transactions.push(transaction);
+            });
+            
+            // Sort allMonthsWithData by date (newest first)
+            allMonthsWithData.sort((a, b) => b.date - a.date);
+            
+            // Update view jika di tab bulanan
+            if (!document.getElementById('monthlyTab').classList.contains('hidden')) {
+                updateMonthlyView();
+            }
+        }
+        
+        // Export data bulanan
+        function exportMonthlyData() {
+            const monthKey = formatMonthKey(currentMonthlyDate);
+            const monthlyData = monthlyTransactionsByMonth[monthKey] || { income: 0, expense: 0, transactions: [] };
+            
+            if (monthlyData.transactions.length === 0) {
+                alert('Tidak ada data transaksi untuk diexport pada bulan ini');
+                return;
+            }
+            
+            const headers = ['Tanggal', 'Jenis', 'Item', 'Dompet', 'Jumlah', 'Keterangan'];
+            const csvRows = [
+                headers.join(','),
+                ...monthlyData.transactions.map(transaction => {
+                    const isIncome = (transaction['NILAI in'] || 0) > 0;
+                    const amount = isIncome ? transaction['NILAI in'] : transaction['NILAI out'];
+                    return [
+                        transaction['TANGGAL'] || '',
+                        transaction['JENIS'] || '',
+                        transaction['NAMA ITEM'] || '',
+                        transaction['DOMPET'] || '',
+                        amount,
+                        transaction['KETERANGAN'] || ''
+                    ].join(',');
+                })
+            ];
+            
+            const csvString = csvRows.join('\n');
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            
+            const monthStr = formatDisplayMonth(currentMonthlyDate).replace(/ /g, '_');
+            link.setAttribute('href', url);
+            link.setAttribute('download', `transaksi_${monthStr}.csv`);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
         
         // Hitung statistik keuangan yang SEDERHANA dan BENAR
@@ -2479,8 +3198,9 @@
             // Check for warnings
             checkFinancialWarnings(stats);
             
-            // Proses data harian
+            // Proses data harian dan bulanan
             processDailyData(currentData);
+            processMonthlyData(currentData);
         }
         
         // Update charts
@@ -3380,6 +4100,16 @@
                 }
                 updateDailyView();
             }
+            
+            // Jika tab bulanan dipilih, update view
+            if (tabName === 'monthly') {
+                // Set bulan ke bulan ini jika belum ada
+                if (!currentMonthlyDate) {
+                    currentMonthlyDate = new Date();
+                    currentMonthlyDate.setDate(1); // Set ke tanggal 1
+                }
+                updateMonthlyView();
+            }
         }
         
         // Export to CSV
@@ -3606,43 +4336,10 @@
             }
         }
         
-        // Auto-refresh toggle
-        function toggleAutoRefresh() {
-            const autoRefreshToggle = document.getElementById('autoRefreshToggle');
-            if (!autoRefreshToggle) return;
-            
-            if (autoRefreshToggle.checked) {
-                startAutoRefresh();
-            } else {
-                stopAutoRefresh();
-            }
-        }
-        
-        // Start auto-refresh
-        function startAutoRefresh() {
-            stopAutoRefresh();
-            autoRefreshInterval = setInterval(loadData, 30000);
-        }
-        
-        // Stop auto-refresh
-        function stopAutoRefresh() {
-            if (autoRefreshInterval) {
-                clearInterval(autoRefreshInterval);
-                autoRefreshInterval = null;
-            }
-        }
-        
         // Initialize
         document.addEventListener('DOMContentLoaded', function() {
             // Load data first time
             loadData();
-            
-            // Setup auto-refresh
-            const autoRefreshToggle = document.getElementById('autoRefreshToggle');
-            if (autoRefreshToggle) {
-                autoRefreshToggle.addEventListener('change', toggleAutoRefresh);
-                startAutoRefresh();
-            }
             
             // Setup search input
             const searchInput = document.getElementById('searchInput');
