@@ -1079,7 +1079,7 @@
             color: white;
         }
         
-        /* Style untuk tab bulanan yang DIUBAH */
+        /* Style untuk tab bulanan */
         .monthly-navigation {
             display: flex;
             align-items: center;
@@ -1307,6 +1307,7 @@
             margin-bottom: 8px;
             transition: all 0.3s;
             border-left: 4px solid;
+            cursor: pointer;
         }
         
         .monthly-item-row:hover {
@@ -1710,7 +1711,7 @@
             </div>
         </div>
         
-        <!-- Bulanan Tab - DIUBAH -->
+        <!-- Bulanan Tab -->
         <div id="monthlyTab" class="tab-content hidden">
             <div class="monthly-navigation">
                 <button class="monthly-nav-btn" onclick="navigateMonthlyDate(-1)">
@@ -1828,8 +1829,31 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Navigasi Tahun (seperti bulanan) -->
+            <div class="monthly-navigation" style="margin-top: 20px;">
+                <button class="monthly-nav-btn" onclick="navigateYear(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <div class="monthly-date-display" id="currentYearDisplay">Memuat tahun...</div>
+                <button class="monthly-nav-btn" onclick="navigateYear(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button class="monthly-nav-btn monthly-today-btn" onclick="goToCurrentYear()">
+                    <i class="fas fa-calendar-alt"></i>
+                </button>
+            </div>
+
+            <!-- Kontainer Item per Tahun -->
+            <div id="yearlyCategoriesContainer"></div>
+            <div id="yearlyNoData" class="monthly-empty-state" style="display: none;">
+                <i class="fas fa-calendar-times"></i>
+                <h3>Tidak ada transaksi pada tahun ini</h3>
+                <p>Silakan pilih tahun lain atau tambahkan transaksi baru di Google Sheets</p>
+            </div>
             
-            <div class="card">
+            <!-- Tabel Rekap Tahunan (tetap ada) -->
+            <div class="card" style="margin-top: 30px;">
                 <div class="card-header">
                     <h2 class="card-title">
                         <i class="fas fa-calendar-check"></i> Rekapan Tahunan
@@ -1961,6 +1985,10 @@
         let currentMonthlyDate = new Date();
         let allMonthsWithData = [];
         let monthlyTransactionsByMonth = {};
+
+        // Variabel untuk tab tahunan
+        let currentYear = new Date().getFullYear();
+        let annualSummaryGlobal = {}; // menyimpan ringkasan tahunan dari calculateFinancialStats
         
         // Format angka ke Rupiah
         function formatRupiah(amount) {
@@ -2555,7 +2583,7 @@
                     // Urutkan berdasarkan jumlah terbesar
                     groupedItems.incomeItems.sort((a, b) => b.total - a.total);
                     
-                    // Tampilkan SEMUA item, tidak hanya 10
+                    // Tampilkan SEMUA item
                     groupedItems.incomeItems.forEach((item, index) => {
                         // Cari detail transaksi untuk item ini
                         const itemTransactions = monthlyData.transactions.filter(t => 
@@ -2617,7 +2645,7 @@
                     // Urutkan berdasarkan jumlah terbesar
                     groupedItems.expenseItems.sort((a, b) => b.total - a.total);
                     
-                    // Tampilkan SEMUA item, tidak hanya 10
+                    // Tampilkan SEMUA item
                     groupedItems.expenseItems.forEach((item, index) => {
                         // Cari detail transaksi untuk item ini
                         const itemTransactions = monthlyData.transactions.filter(t => 
@@ -3120,6 +3148,9 @@
             const largestIncome = findLargestItem(items.income);
             const largestExpense = findLargestItem(items.expense);
             
+            // Simpan annualSummary ke global
+            annualSummaryGlobal = annualSummary;
+            
             return {
                 totalIncome,
                 totalExpense,
@@ -3208,16 +3239,94 @@
             // Update monthly trend chart
             if (monthlyData.length > 0) {
                 createMonthlyTrendChart(monthlyData);
+            } else {
+                // Tampilkan chart kosong
+                const ctx = document.getElementById('monthlyTrendChart');
+                if (ctx) {
+                    if (chartInstances.monthlyTrendChart) chartInstances.monthlyTrendChart.destroy();
+                    chartInstances.monthlyTrendChart = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: ['Tidak ada data'],
+                            datasets: [{
+                                label: 'Pendapatan',
+                                data: [0],
+                                borderColor: '#27ae60',
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Tidak ada data transaksi bulanan'
+                                }
+                            }
+                        }
+                    });
+                }
             }
             
             // Update category chart
             if (Object.keys(stats.categories).length > 0) {
                 createCategoryChart(stats.categories);
+            } else {
+                const ctx = document.getElementById('categoryChart');
+                if (ctx) {
+                    if (chartInstances.categoryChart) chartInstances.categoryChart.destroy();
+                    chartInstances.categoryChart = new Chart(ctx, {
+                        type: 'pie',
+                        data: {
+                            labels: ['Tidak ada data'],
+                            datasets: [{
+                                data: [1],
+                                backgroundColor: ['#f8f9fa'],
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Tidak ada data pengeluaran'
+                                }
+                            }
+                        }
+                    });
+                }
             }
             
             // Update income expense trend chart
             if (monthlyData.length > 0) {
                 createIncomeExpenseTrendChart(monthlyData);
+            } else {
+                const ctx = document.getElementById('incomeExpenseTrendChart');
+                if (ctx) {
+                    if (chartInstances.incomeExpenseTrendChart) chartInstances.incomeExpenseTrendChart.destroy();
+                    chartInstances.incomeExpenseTrendChart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: ['Tidak ada data'],
+                            datasets: [{
+                                label: 'Pendapatan',
+                                data: [0],
+                                backgroundColor: '#27ae60',
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                title: {
+                                    display: true,
+                                    text: 'Tidak ada data transaksi bulanan'
+                                }
+                            }
+                        }
+                    });
+                }
             }
         }
         
@@ -4110,6 +4219,14 @@
                 }
                 updateMonthlyView();
             }
+
+            // Jika tab tahunan dipilih, update view
+            if (tabName === 'annual') {
+                if (!currentYear) {
+                    currentYear = new Date().getFullYear();
+                }
+                updateYearlyView();
+            }
         }
         
         // Export to CSV
@@ -4253,7 +4370,224 @@
             document.body.removeChild(link);
         }
         
-        // Load data from Google Sheets
+        // ============== FUNGSI UNTUK TAB TAHUNAN ==============
+        
+        // Navigasi tahun
+        function navigateYear(step) {
+            currentYear += step;
+            updateYearlyView();
+        }
+        
+        function goToCurrentYear() {
+            currentYear = new Date().getFullYear();
+            updateYearlyView();
+        }
+        
+        // Update tampilan tahunan
+        function updateYearlyView() {
+            const yearKey = currentYear.toString();
+            const yearlyData = annualSummaryGlobal[yearKey] || { income: 0, expense: 0, items: { income: {}, expense: {} } };
+            
+            document.getElementById('currentYearDisplay').textContent = yearKey;
+            
+            updateYearlyCategories(yearlyData);
+        }
+        
+        // Update kategori tahunan
+        function updateYearlyCategories(yearlyData) {
+            const container = document.getElementById('yearlyCategoriesContainer');
+            const noDataDiv = document.getElementById('yearlyNoData');
+            
+            if (yearlyData.income > 0 || yearlyData.expense > 0) {
+                let categoriesHTML = '';
+                
+                // Pendapatan
+                if (yearlyData.income > 0) {
+                    let incomeItemsHTML = '';
+                    const incomeItems = Object.entries(yearlyData.items.income || {})
+                        .sort(([,a], [,b]) => b - a);
+                    
+                    incomeItems.forEach(([name, amount], index) => {
+                        incomeItemsHTML += `
+                            <div class="monthly-item-row income" onclick="showYearItemDetails('${name}', 'income', ${currentYear})">
+                                <div>
+                                    <div class="monthly-item-name">
+                                        <span style="background: #27ae60; color: white; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 0.8rem;">
+                                            ${index + 1}
+                                        </span>
+                                        ${name}
+                                    </div>
+                                    <div class="monthly-item-details">
+                                        Total: ${formatRupiah(amount)}
+                                    </div>
+                                </div>
+                                <div class="monthly-item-amount income">
+                                    ${formatRupiah(amount)}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    categoriesHTML += `
+                        <div class="monthly-category-card income">
+                            <div class="monthly-category-header income">
+                                <div class="monthly-category-title income">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>Pendapatan Tahun ${currentYear}</span>
+                                </div>
+                                <div class="monthly-category-total income">${formatRupiah(yearlyData.income)}</div>
+                            </div>
+                            <div class="monthly-category-body">
+                                <div class="monthly-item-list">
+                                    ${incomeItemsHTML}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // Pengeluaran
+                if (yearlyData.expense > 0) {
+                    let expenseItemsHTML = '';
+                    const expenseItems = Object.entries(yearlyData.items.expense || {})
+                        .sort(([,a], [,b]) => b - a);
+                    
+                    expenseItems.forEach(([name, amount], index) => {
+                        expenseItemsHTML += `
+                            <div class="monthly-item-row expense" onclick="showYearItemDetails('${name}', 'expense', ${currentYear})">
+                                <div>
+                                    <div class="monthly-item-name">
+                                        <span style="background: #e74c3c; color: white; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-right: 10px; font-size: 0.8rem;">
+                                            ${index + 1}
+                                        </span>
+                                        ${name}
+                                    </div>
+                                    <div class="monthly-item-details">
+                                        Total: ${formatRupiah(amount)}
+                                    </div>
+                                </div>
+                                <div class="monthly-item-amount expense">
+                                    ${formatRupiah(amount)}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    categoriesHTML += `
+                        <div class="monthly-category-card expense">
+                            <div class="monthly-category-header expense">
+                                <div class="monthly-category-title expense">
+                                    <i class="fas fa-arrow-down"></i>
+                                    <span>Pengeluaran Tahun ${currentYear}</span>
+                                </div>
+                                <div class="monthly-category-total expense">${formatRupiah(yearlyData.expense)}</div>
+                            </div>
+                            <div class="monthly-category-body">
+                                <div class="monthly-item-list">
+                                    ${expenseItemsHTML}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                container.innerHTML = categoriesHTML;
+                container.style.display = 'block';
+                noDataDiv.style.display = 'none';
+            } else {
+                container.innerHTML = '';
+                container.style.display = 'none';
+                noDataDiv.style.display = 'block';
+            }
+        }
+        
+        // Tampilkan detail item tahunan
+        function showYearItemDetails(itemName, type, year) {
+            const yearKey = year.toString();
+            const yearlyData = annualSummaryGlobal[yearKey];
+            if (!yearlyData) return;
+            
+            // Cari transaksi untuk item ini dari currentData
+            const itemTransactions = currentData.filter(transaction => {
+                const transactionYear = transaction['TAHUN'];
+                if (transactionYear != year) return false;
+                if (type === 'income') {
+                    return transaction['NAMA ITEM'] === itemName && (transaction['NILAI in'] || 0) > 0;
+                } else {
+                    return transaction['NAMA ITEM'] === itemName && (transaction['NILAI out'] || 0) > 0;
+                }
+            });
+            
+            if (itemTransactions.length === 0) return;
+            
+            // Buat modal
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            
+            const totalAmount = itemTransactions.reduce((sum, t) => {
+                return sum + (type === 'income' ? t['NILAI in'] : t['NILAI out']);
+            }, 0);
+            
+            let transactionsHTML = '';
+            itemTransactions.forEach((transaction, index) => {
+                const amount = type === 'income' ? transaction['NILAI in'] : transaction['NILAI out'];
+                const date = transaction['TANGGAL'] || '';
+                const wallet = transaction['DOMPET'] || '';
+                const note = transaction['KETERANGAN'] || '';
+                
+                transactionsHTML += `
+                    <div class="daily-transaction-item ${type}" style="margin-bottom: 10px;">
+                        <div class="daily-transaction-info">
+                            <div class="daily-transaction-name">${index + 1}. ${itemName}</div>
+                            <div class="daily-transaction-details">
+                                <span>${date}</span>
+                                <span>${wallet}</span>
+                                <span>${note}</span>
+                            </div>
+                        </div>
+                        <div class="daily-transaction-amount ${type}">
+                            ${formatRupiah(amount)}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <h2 style="margin-bottom: 20px; color: #2c3e50;">
+                        <i class="fas ${type === 'income' ? 'fa-arrow-up' : 'fa-arrow-down'}"></i>
+                        ${itemName} (${year})
+                    </h2>
+                    <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                        <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 5px;">
+                            Total: ${formatRupiah(totalAmount)}
+                        </div>
+                        <div style="color: #7f8c8d;">
+                            ${itemTransactions.length} transaksi pada tahun ${year}
+                        </div>
+                    </div>
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        ${transactionsHTML}
+                    </div>
+                    <div style="margin-top: 20px; text-align: right;">
+                        <button class="btn btn-secondary" onclick="this.closest('.modal').remove()">
+                            <i class="fas fa-times"></i> Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    modal.remove();
+                }
+            });
+        }
+        
+        // Load data dari Google Sheets
         async function loadData() {
             try {
                 const loadingElement = document.getElementById('loading');
@@ -4322,6 +4656,9 @@
                 if (loadingElement) loadingElement.style.display = 'none';
                 if (dataTable) dataTable.style.display = 'table';
                 if (paginationElement) paginationElement.style.display = 'flex';
+
+                // Update tab tahunan
+                updateYearlyView();
                 
             } catch (error) {
                 console.error('Error loading data:', error);
@@ -4331,7 +4668,7 @@
                 if (loadingElement) loadingElement.style.display = 'none';
                 if (errorContainer) {
                     errorContainer.style.display = 'flex';
-                    errorContainer.textContent = `Error: ${error.message}. Pastikan URL Google Sheets benar dan publik.`;
+                    errorContainer.innerHTML = `<i class="fas fa-exclamation-circle"></i> Error: ${error.message}. Pastikan URL Google Sheets benar dan publik.`;
                 }
             }
         }
